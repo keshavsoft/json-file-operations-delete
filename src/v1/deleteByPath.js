@@ -1,0 +1,2 @@
+import { readRows, writeRows } from "./file.js";
+export default async function deleteByPath(filePath, propertyPath, value) { if (typeof propertyPath !== "string" || !propertyPath) throw new TypeError("propertyPath must be a non-empty string"); const keys = propertyPath.split("."); const rows = await readRows(filePath); const matches = row => keys.reduce((current, key) => current == null ? undefined : current[key], row) === value; const removed = rows.filter(matches); await writeRows(filePath, rows.filter(row => !matches(row))); return removed; }

@@ -1,26 +1,61 @@
-# @keshavsoft/json-file-operations-delete
+# json-file-operations-delete
 
-Versioned Node.js JSON-file delete actions. The package entry point is `src/index.js`; it re-exports the current implementation from `src/v1/index.js`.
+Version 3 of the delete operations for JSON-array files in Node.js.
+
+[![npm version](https://img.shields.io/npm/v/json-file-operations-delete)](https://www.npmjs.com/package/json-file-operations-delete) [![GitHub](https://img.shields.io/badge/GitHub-KeshavSoft-181717?logo=github)](https://github.com/keshavsoft/json-file-operations-delete)
 
 ## Install
 
 ```bash
-npm install @keshavsoft/json-file-operations-delete
+npm install json-file-operations-delete
 ```
 
-## API
+Requires Node.js 20 or newer.
+
+## Import
 
 ```js
-import { deleteById, deleteByIds, deleteByPath, deleteAt, deleteAll } from "@keshavsoft/json-file-operations-delete";
+import { deleteById, deleteByIds } from "json-file-operations-delete";
 ```
 
-Every action is an individual function. See its source file for its arguments and return value. File paths are supplied by the caller; application-specific path resolution is intentionally outside this package.
+The package root exports the V3 implementation. The explicit V3 entry is also available:
 
-## Tests
+```js
+import { deleteById, deleteByIds } from "json-file-operations-delete/v3";
+```
+
+## Example
+
+```js
+const deleted = await deleteById("./data/receipts.json", 101);
+console.log("Deleted row:", deleted);
+```
+
+All operations work with a JSON file containing an array of objects. A missing file is treated as an empty array by the shared file helper. Invalid JSON and unexpected data shapes are surfaced as errors.
+
+## Exports
+
+- `deleteById`
+- `deleteByIds`
+- `deleteByPath`
+- `deleteAt`
+- `deleteAll`
+
+## Test
 
 ```bash
 npm test
 ```
 
-Each exposed function has its own `test/v1/{function}/` fixture and test.
-# json-file-operations-delete
+The V3 test runner uses readable `console.log` output and temporary JSON files; it does not use assertions.
+
+## Documentation and links
+
+- [Documentation](https://keshavsoft.github.io/json-file-operations-docs/delete.html)
+- [GitHub repository](https://github.com/keshavsoft/json-file-operations-delete)
+- [npm package](https://www.npmjs.com/package/json-file-operations-delete)
+- [JSON File Operations documentation home](https://keshavsoft.github.io/json-file-operations-docs/)
+
+## License
+
+MIT — KeshavSoft.
